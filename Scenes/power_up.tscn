@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://dt2cfwhfc7wyd"]
+
+[ext_resource type="Script" uid="uid://b38ofwwqxjd45" path="res://Scripts/power_up.gd" id="1_6otjv"]
+[ext_resource type="Texture2D" uid="uid://dbukwggahk2x4" path="res://Assets/sprites/fruit.png" id="1_psa43"]
+[ext_resource type="AudioStream" uid="uid://dqn6oashjp4o" path="res://Assets/sounds/zeldaChest.wav" id="2_p3i06"]
+[ext_resource type="FontFile" uid="uid://dqbq62uhukrsx" path="res://Assets/fonts/PixelOperator8-Bold.ttf" id="4_5dy3k"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_p3i06"]
+size = Vector2(12, 14)
+
+[node name="PowerUp" type="Area2D" unique_id=1459668558]
+script = ExtResource("1_6otjv")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=600771278]
+texture = ExtResource("1_psa43")
+region_enabled = true
+region_rect = Rect2(2, 50, 11, 13)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=257541579]
+shape = SubResource("RectangleShape2D_p3i06")
+
+[node name="FoundSound" type="AudioStreamPlayer2D" parent="." unique_id=1658906603]
+stream = ExtResource("2_p3i06")
+
+[node name="Label" type="Label" parent="." unique_id=1347293705]
+visible = false
+offset_left = -21.0
+offset_top = -14.0
+offset_right = 21.0
+offset_bottom = -9.0
+theme_override_fonts/font = ExtResource("4_5dy3k")
+theme_override_font_sizes/font_size = 4
+text = "Double jump"
+horizontal_alignment = 1
+
+[node name="Timer" type="Timer" parent="." unique_id=618148536]
+wait_time = 0.5
+one_shot = true
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

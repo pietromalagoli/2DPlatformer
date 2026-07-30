@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://psr2a41wqa6"]
+
+[ext_resource type="Texture2D" uid="uid://bs5svuy08tjic" path="res://Assets/sprites/world_tileset.png" id="1_fg241"]
+[ext_resource type="Script" uid="uid://qrmah84e3o3f" path="res://Scripts/fakewall.gd" id="1_mpybc"]
+[ext_resource type="AudioStream" uid="uid://dkje05ynajok4" path="res://Assets/sounds/DSfakewall.wav" id="3_vb5ic"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_kr43c"]
+size = Vector2(39.954613, 20.197992)
+
+[node name="fakewall" type="Area2D" unique_id=297538369]
+rotation = -1.5720991
+collision_mask = 2
+script = ExtResource("1_mpybc")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=337477095]
+texture = ExtResource("1_fg241")
+region_enabled = true
+region_rect = Rect2(80, 0, 16, 32)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=360391872]
+position = Vector2(0.00027516403, -0.00027263103)
+rotation = -1.568946
+scale = Vector2(0.8009224, 0.79218495)
+shape = SubResource("RectangleShape2D_kr43c")
+
+[node name="WallFoundSound" type="AudioStreamPlayer2D" parent="." unique_id=1973306509]
+stream = ExtResource("3_vb5ic")
+bus = &"Sound Effects"
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
